@@ -1,0 +1,116 @@
+from tkinter import*
+from tkinter import messagebox
+import MySQLdb
+root=Tk()
+root.title("contact book")
+root.geometry('600x600')
+cann=MySQLdb.connect(host='localhost',user='root',password='abhi',database='contact')
+obj=cann.cursor()
+def insert():
+    name=txt1.get()
+    rela=txt2.get()
+    mn=txt3.get()
+    ad=txt4.get()   
+    q=F"insert into cbook values ('{name}','{rela}',{mn},'{ad}')"
+    obj.execute(q)
+    messagebox.showinfo("messsage","data inserted successfully")
+    txt1.delete(0,END)
+    txt2.delete(0,END)
+    txt3.delete(0,END)
+    txt4.delete(0,END)
+    txt1.focus()
+    return
+def lostfocus(e):
+    name=txt1.get()
+    if name.isalpha():
+        pass
+    else:
+        messagebox.showinfo("alphabetical error","please enter only characters!")
+        txt1.delete(0,END)
+        txt1.focus()
+
+def lostfocus1(e):
+    mn=txt3.get()
+    if mn.isdigit():
+        pass
+    else:
+        messagebox.showinfo("mobile number error","enter only numbers please!")
+        txt3.delete(0,END)
+        txt3.focus()
+def lostfocusd(e):
+    mn=txt3.get()
+    if len(mn)==10:
+        pass
+    else:
+        messagebox.showinfo("mobile number error","lenght should be 10!")
+        txt3.delete(0,END)
+        txt3.focus()
+    
+def cancel():
+    name=txt1.get()
+    rela=txt2.get()
+    mn=txt3.get()
+    ad=txt4.get()
+    messagebox.showinfo("messsage","you cancel insertion")
+    txt1.delete(0,END)
+    txt2.delete(0,END)
+    txt3.delete(0,END)
+    txt4.delete(0,END)
+    txt1.focus()
+    return
+def showdata():
+    q='select * from cbook'
+    obj.execute(q)
+    records=obj.fetchall()
+    print("NAME RELATION MOBILENO ADDRESS")
+    for i in records:
+        print(i)
+    return
+
+lbl1=Label(root,text="COLLEGE FEEDBACK FORM:",width=50,font="verdana 15 bold",bg="green")
+lbl1.grid()
+
+dataframe=Frame(root,bg='black',height='100',width='100')
+dataframe.grid()
+
+lbl1=Label(dataframe,anchor='w',relief='solid',text="Enter Name:",bg="yellow",font="verdana 15 bold",width=20)
+lbl1.grid(row=0,column=0)
+
+txt1=Entry(dataframe,bg="yellow",font="verdana 15 bold",width=15)
+txt1.grid(row=0,column=1)
+txt1.bind("<FocusOut>",lostfocus)
+lbl2=Label(dataframe,anchor='w',relief='solid',text="Relation:",bg="yellow",font="verdana 15 bold",width=20)
+lbl2.grid(row=1,column=0)
+
+txt2=Entry(dataframe,bg="yellow",font="verdana 15 bold",width=15)
+txt2.grid(row=1,column=1)
+txt2.bind("<FocusOut>",lostfocus)
+
+lbl3=Label(dataframe,anchor='w',relief='solid',text="Mobile NO:",bg="yellow",font="verdana 15 bold",width=20)
+lbl3.grid(row=2,column=0)
+
+txt3=Entry(dataframe,bg="yellow",font="verdana 15 bold",width=15)
+txt3.grid(row=2,column=1)
+txt3.bind("<FocusOut>",lostfocus1)
+txt3.bind("<FocusOut>",lostfocusd)
+
+lbl4=Label(dataframe,anchor='w',relief='solid',text="Enter Your Address:",bg="yellow",font="verdana 15 bold",width=20)
+lbl4.grid(row=3,column=0)
+
+txt4=Entry(dataframe,bg="yellow",font="verdana 15 bold",width=15)
+txt4.grid(row=3,column=1)
+
+btn1=Button(dataframe,bg="blue",relief='solid',font="verdana 15 bold",width=15,text="INSERT",command=insert)
+btn1.grid(row=4,column=0)
+
+btn2=Button(dataframe,bg="blue",relief='solid',font="verdana 15 bold",width=15,text="CANCEL",command=cancel)
+btn2.grid(row=4,column=1)
+
+btn3=Button(dataframe,bg="blue",relief='solid',font="verdana 15 bold",width=15,text="Show DATA",command=showdata)
+btn3.grid(row=5,column=0)
+
+btn4=Button(dataframe,bg="blue",relief='solid',font="verdana 15 bold",width=15,text="EXIT",command=root.destroy)
+btn4.grid(row=5,column=1)
+
+
+root.mainloop()
